@@ -1,0 +1,1 @@
+{"version":3,"file":"./style-contact-form.css","mappings":";;;AAAA;CAAA;AAEA;EACC;AACD,C","sources":["webpack://oik/./src/oik-contact-form/style.scss"],"sourcesContent":["/* oik-contact-form/style.scss\r\n*/\r\ndiv.bw_contact_form form {\r\n\t/* background-color: #f5f5f5; */\r\n}\r\n\r\n\r\n\r\n"],"names":[],"sourceRoot":""}

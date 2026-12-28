@@ -1,5 +1,5 @@
 {
-  "apiVersion": 2,
+  "apiVersion": 3,
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "name": "oik/follow-me",
   "title": "Follow me",
@@ -47,8 +47,8 @@
   },
   "supports": {
     "html": false,
-    "customClassName": false,
-    "className": false,
+    "customClassName": true,
+    "className": true,
     "color": {
       "gradients": false,
       "text": false,
@@ -67,6 +67,9 @@
     "oik"
   ],
   "editorScript": "file:../../build/follow-me.js",
-  "editorStyle": "file:../../build/follow-me.css",
+  "editorStyle": [
+    "file:../../build/follow-me.css",
+    "genericons"
+  ],
   "style": "file:../../build/style-follow-me.css"
 }

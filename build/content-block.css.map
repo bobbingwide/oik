@@ -1,0 +1,1 @@
+{"version":3,"file":"content-block.css","mappings":";;;AAAA;;EAEI;AACJ,C","sources":["webpack://oik/./src/oik-content/editor.scss"],"sourcesContent":[".wp-core-ui .bw_attachment .attachment,\r\n.wp-core-ui .bw_images .attachment {\r\n    float: none;\r\n}"],"names":[],"sourceRoot":""}

@@ -1,1 +1,36 @@
-.wp-block-oik-contact-field.is-style-grid>div,.wp-block-oik-contact-field.is-style-reversed>div{display:grid;gap:10px;grid-template-columns:1fr 3fr}.wp-block-oik-contact-field.is-style-reversed>div .label{grid-column-start:2;grid-row-start:1}.wp-block-oik-contact-field.is-style-reversed>div .field{grid-column-start:1;grid-row-start:1}
+/*!**********************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/oik-contact-field/editor.scss ***!
+  \**********************************************************************************************************************************************************************************************************************************************************/
+/*
+ Display each field using a grid layout in the block editor.
+ */
+.wp-block-oik-contact-field.is-style-grid > div {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr 3fr;
+}
+
+/**
+ No need for any specific styling for is-style-above
+ since that's what happens by default.
+ */
+/**
+ Styling for reversing the fields. Useful for checkboxes.
+ */
+.wp-block-oik-contact-field.is-style-reversed > div {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr 3fr;
+}
+
+.wp-block-oik-contact-field.is-style-reversed > div .label {
+  grid-column-start: 2;
+  grid-row-start: 1;
+}
+
+.wp-block-oik-contact-field.is-style-reversed > div .field {
+  grid-column-start: 1;
+  grid-row-start: 1;
+}
+
+/*# sourceMappingURL=contact-field.css.map*/

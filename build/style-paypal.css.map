@@ -1,0 +1,1 @@
+{"version":3,"file":"./style-paypal.css","mappings":";;;AAAA;CAAA;AAEA;AACA;EACE;EACA;AACF,C","sources":["webpack://oik/./src/oik-paypal/style.scss"],"sourcesContent":["/* oik-paypal/style.scss\r\n*/\r\n/* Remove the border from around a PayPal button. */\r\n.wp-block-oik-paypal form input[type=\"image\"] {\r\n  border: none;\r\n  width: auto;\r\n}"],"names":[],"sourceRoot":""}
