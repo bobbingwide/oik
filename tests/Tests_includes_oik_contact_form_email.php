@@ -1,4 +1,4 @@
-<?php // (C) Copyright Bobbing Wide 2017
+<?php // (C) Copyright Bobbing Wide 2017, 2026
 
 /** 
  * Unit tests for the includes/oik-contact-form-email.php file
@@ -28,6 +28,7 @@ class Tests_includes_oik_contact_form_email extends BW_UnitTestCase {
     [3] => 698 
 	 * `
 	 * In order for this test to work in s.b/oikcom WP Mail SMTP should be deactivated
+     * In s-b.dev it'll work if WP Mail SMTP is set up for cweec@cwiccer.com
 	 *
 	 */ 
 	function test_bw_send_email() {
