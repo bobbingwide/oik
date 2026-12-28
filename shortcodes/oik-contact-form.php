@@ -1,6 +1,6 @@
 <?php
 /**
- * @copyright (C) Copyright Bobbing Wide 2013-2022
+ * @copyright (C) Copyright Bobbing Wide 2013-2026
  * @package oik
  *
 */
@@ -149,6 +149,7 @@ function bw_get_subject() {
 	// $subject = stripslashes( $subject );
 	$subject = sanitize_text_field( $subject );
 	$subject = stripslashes( $subject );
+    $subject = str_replace( "%", "", $subject );
 	return( $subject );
 }
 
@@ -367,50 +368,68 @@ function bw_thankyou_message( $fields, $send, $sent ) {
  * Process a contact form submission
  *
  * Handle the contact form submission
- * 1. Check for required fields
- * 2. Perform spam checking
- * 3. Send email, copying user if required
- * 4. Display "thank you" message
+ * 1. Check the email address is valid.
+ * 2. Check for required fields
+ * 3. Perform spam checking
+ * 4. Send email, copying user if required
+ * 5. Display "thank you" message
  * 
  */
 function _bw_process_contact_form_oik( $email_to ) {
 	$message = bw_get_message();
-    $valid = bw_validate_contact_fields();
-	if ( $email_to && $valid ) {
-		oik_require( "includes/oik-contact-form-email.php" );
-		$fields = array();
-		$subject = bw_get_subject();
-		$fields['comment_content'] = $message;
-		$fields['comment_author'] = bw_array_get( $_REQUEST, bw_contact_field_full_name( 'name'), null );
-		$fields['comment_author_email'] = bw_array_get( $_REQUEST, bw_contact_field_full_name( 'email'), null );
-		$fields['comment_author_url'] = null;
-		$fields['comment_type'] = 'oik-contact-form';
-		$fields['subject'] = $subject;
+    $field_name = bw_contact_field_full_name( 'email');
+    $email = bw_array_get( $_REQUEST, $field_name, null );
+    $comment_author_email = sanitize_email( $email );
+    //bw_trace2( $comment_author_email, 'comment_author_email' );
+    if ( ($comment_author_email !== $email) || !is_email( $comment_author_email ) ) {
+        $valid = false;
+        $sent = false;
+        $text = __("Invalid. Please correct and retry.", "oik");
+        bw_contact_issue_message($field_name, "bw_invalid_email", $text);
+        // Not a valid email address. Reset it to blank.
+        $_REQUEST[$field_name] = '';
+        $displayed = bw_display_messages();
+        if (!$displayed) {
+            p_($text);
+        }
+    } else {
+        $valid = bw_validate_contact_fields();
+        if ($email_to && $valid) {
+            oik_require("includes/oik-contact-form-email.php");
+            $fields = array();
+            $subject = bw_get_subject();
+            $fields['comment_content'] = $message;
+            $fields['comment_author'] = bw_array_get($_REQUEST, bw_contact_field_full_name('name'), null);
+            $fields['comment_author_email'] = $comment_author_email;
+            $fields['comment_author_url'] = null;
+            $fields['comment_type'] = 'oik-contact-form';
+            $fields['subject'] = $subject;
 
-		$send = bw_akismet_check( $fields );
-		if ( $send ) {
-            // We only need the Message field once.
-            $message = bw_get_contact_fields();
-			$message .= "<br />\r\n";
-			$message .= retlink( null, get_permalink() );
-			$fields['message'] = $message;
-			$fields['contact'] =  $fields['comment_author'];
-			$fields['from'] = $fields['comment_author_email']; 
-			$sent = bw_send_email( $email_to, $subject, $message, null, $fields );
-		} else {
-			$sent = true; // Pretend we sent it.
-		}
-		bw_thankyou_message( $fields, $send, $sent );
-	} else {
-		$sent = false;
+            $send = bw_akismet_check($fields);
+            if ($send) {
+                // We only need the Message field once.
+                $message = bw_get_contact_fields();
+                $message .= "<br />\r\n";
+                $message .= retlink(null, get_permalink());
+                $fields['message'] = $message;
+                $fields['contact'] = $fields['comment_author'];
+                $fields['from'] = $fields['comment_author_email'];
+                $sent = bw_send_email($email_to, $subject, $message, null, $fields);
+            } else {
+                $sent = true; // Pretend we sent it.
+            }
+            bw_thankyou_message($fields, $send, $sent);
+        } else {
+            $sent = false;
 
-		$text = __( "Invalid. Please correct and retry.", "oik" );
-		bw_contact_issue_message( null, "bw_field_required", $text );
-		$displayed = bw_display_messages();
-		if ( !$displayed ) {
-			p_( $text );
-		}  
-	}
+            $text = __("Invalid. Please correct and retry.", "oik");
+            bw_contact_issue_message(null, "bw_field_required", $text);
+            $displayed = bw_display_messages();
+            if (!$displayed) {
+                p_($text);
+            }
+        }
+    }
 	return( $sent );
 }
 
