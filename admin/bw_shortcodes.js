@@ -1,4 +1,4 @@
-/* (C) Copyright Bobbing Wide 2011, 2012
+/* (C) Copyright Bobbing Wide 2011, 2012, 2027
 */
   var bw_shortcodes_local = { data: null, inTiny: false };
   var bw = function() { alert( "bw" ); };
@@ -59,7 +59,8 @@
 
   function bw_load_shortcodes() {
     if (bw_shortcodes_local.data == null ) {
-      var data = { action: 'oik_ajax_list_shortcodes' 
+      var data = { action: 'oik_ajax_list_shortcodes'
+          , nonce: oik_quicktags.nonce
                    };
       jQuery.getJSON( ajaxurl, data, function( data ) {
          bw_add_shortcodes( data );       
@@ -89,6 +90,7 @@
 
      var data = { action: 'oik_ajax_load_shortcode_syntax' 
                 , shortcode: sc
+                , nonce: oik_quicktags.nonce
                   };
      jQuery.getJSON( ajaxurl, data, function( data ) {
         bw_add_shortcode_syntax( data );       
@@ -99,6 +101,7 @@
   function bw_load_shortcode_help( sc ) { 
      var data = { action: 'oik_ajax_load_shortcode_help' 
                 , shortcode: sc
+                , nonce: oik_quicktags.nonce
                   };
      jQuery.get( ajaxurl, data, function( data ) {
         bw_add_shortcode_help( data );       
