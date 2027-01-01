@@ -1,12 +1,15 @@
-<?php // (C) Copyright Bobbing Wide 2013-2017, 2025
+<?php // (C) Copyright Bobbing Wide 2013-2017, 2025, 2026, 2027
 
 /**
  * Ajax shortcode list
  * 
  * List the shortcodes when requested by AJAX.
  * Only do this if the current user is able to edit posts.
+ * after we've checked the nonce.
  */
 function oik_ajax_list_shortcodes() {
+    $result =  check_ajax_referer( 'oik-quicktags', 'nonce' );
+    //bw_trace2( $result, "checked_nonce", false);
 	if ( current_user_can( 'edit_posts')) {
 		do_action( "oik_add_shortcodes" );
 		oik_require( 'shortcodes/oik-codes.php' );
@@ -21,38 +24,48 @@ function oik_ajax_list_shortcodes() {
 /**
  * Ajax shortcode syntax
  *
- * Display the syntax of the requested shortcode
+ * Displays the syntax of the requested shortcode to an authenticated user of the editor.
  *
  */
 function oik_ajax_load_shortcode_syntax() {
-  do_action( "oik_add_shortcodes" );
-  oik_require( "includes/oik-sc-help.php" );
-  $shortcode = bw_array_get( $_REQUEST, 'shortcode', 'oik' );
-  $sc_syntax = _bw_lazy_sc_syntax( $shortcode );
-  $sc_json = json_encode( $sc_syntax );   
-  bw_trace2( $sc_json, "sc_json" );
-  echo $sc_json;
-  die();
+    check_ajax_referer( 'oik-quicktags', 'nonce' );
+    if ( !current_user_can( 'edit_posts')) {
+        wp_die();
+    }
+    do_action("oik_add_shortcodes");
+    oik_require("includes/oik-sc-help.php");
+    $shortcode = bw_array_get($_REQUEST, 'shortcode', 'oik');
+    if ( shortcode_exists( $shortcode ) ) {
+        $sc_syntax = _bw_lazy_sc_syntax($shortcode);
+        $sc_json = json_encode($sc_syntax);
+        bw_trace2($sc_json, "sc_json");
+        echo $sc_json;
+    }
+    wp_die();
 }
 
 /**
  * Ajax shortcode help information
  *
- * Display additional help information for the shortcode
+ * Display additional help information for the shortcode to an authenticated user of the editor.
+ * Note: This invokes the `example` function rather than the `help` function.
  */
 function oik_ajax_load_shortcode_help() {
-  do_action( "oik_add_shortcodes" );
-  oik_require( "includes/oik-sc-help.php" );
-  $shortcode = bw_array_get( $_REQUEST, 'shortcode', 'oik' );
-  bw_trace2( $shortcode, "shortcode" );
-  $shortcode_escaped = esc_html( $shortcode );
-  if ( $shortcode_escaped === $shortcode ) {
+    check_ajax_referer( 'oik-quicktags', 'nonce' );
+    if ( !current_user_can( 'edit_posts')) {
+        wp_die();
+    }
+    do_action( "oik_add_shortcodes" );
+    oik_require( "includes/oik-sc-help.php" );
+    $shortcode = bw_array_get( $_REQUEST, 'shortcode', 'oik' );
+    //bw_trace2( $shortcode, "shortcode" );
+    if ( shortcode_exists( $shortcode ) ) {
       $sc_help = bw_lazy_sc_example($shortcode);
       bw_trace2($sc_help, "sc_help");
       echo $sc_help;
       bw_flush();
-  }
-  wp_die();
+    }
+    wp_die();
 }
 
 /**
