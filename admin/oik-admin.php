@@ -1,4 +1,4 @@
-<?php // (C) Copyright Bobbing Wide 2011-2019, 2024
+<?php // (C) Copyright Bobbing Wide 2011-2019, 2024, 2027
 
 /**
  * oik admin functions not in the oik-admin library
@@ -50,14 +50,18 @@ function oik_options_init() {
 }
 
 /**
- * Load the oik-quicktags jQuery/JavaScript for when TinyMCE or the advanced HTML editor is being used
+ * Loads the oik-quicktags jQuery/JavaScript for when TinyMCE or the advanced HTML editor is being used
  * 
- * 
- * @TODO Question: Does this work in full screen? **?**
+ * Since oik v4.17.0 the script is localized with a nonce for oik-quicktags.
  */
 function bw_load_admin_scripts() {
+    bw_backtrace();
   wp_register_script( "oik-quicktags", oik_url( "admin/bw_shortcodes.js" ), array('quicktags') );  
   wp_enqueue_script( "oik-quicktags" );
+  static $localized = false;
+  if ( !$localized ) {
+      $localized = wp_localize_script('oik-quicktags', 'oik_quicktags', ['nonce' => wp_create_nonce('oik-quicktags')]);
+  }
 }
 
 /**
