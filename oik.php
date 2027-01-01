@@ -3,7 +3,7 @@
 Plugin Name: oik
 Plugin URI: https://www.oik-plugins.com/oik-plugins/oik
 Description: OIK Information Kit - Over 80 lazy smart shortcodes for displaying WordPress content
-Version: 4.16.0
+Version: 4.17.0
 Author: bobbingwide
 Author URI: https://bobbingwide.com/about-bobbing-wide
 Text Domain: oik
@@ -11,7 +11,7 @@ Domain Path: /languages/
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-    Copyright 2010-2026 Bobbing Wide (email : herb@bobbingwide.com )
+    Copyright 2010-2027 Bobbing Wide (email : herb@bobbingwide.com )
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License version 2,
@@ -367,31 +367,20 @@ function oik_oembed_remote_get_args( $args, $url ) {
  * - However, WordPress keeps changing the code. 
  * - Which has caused it to stop working in both 4.7 and 4.8.
  * - See WordPress TRACs 37794 and 40342.
- *  
- * The structure we're changing is the node for 'my-account'. e.g.
- * `
-    [id] => my-account
-    [parent] => top-secondary
-    [title] => Howdy, <span class="display-name">vsgloik</span><img alt='' onerror='this.src="http://qw/wordpress/wp-content/themes/rngs0721/images/no-avatar.jpg"' src='http://1.gravatar.com/avatar/1c32865f0cfb495334dacb5680181f2d?s=26&amp;d=http%3A%2F%2F1.gravatar.com%2Favatar%2Fad516503a11cd5ca435acc9bb6523536%3Fs%3D26&amp;r=G' class='avatar avatar-26 photo' height='26' width='26' />
-    [href] => http://qw/wordpress/wp-admin/profile.php
-    [meta] => Array
-        (
-            [class] => with-avatar
-            [title] => My Account
-        )
- * `
+ * - It also stopped working in WordPress 7.2 where the "Howdy," string was moved from the admin menu to the drop down for the user.
+ * - Since WordPress 7.2 the structure we're changing is the node for 'user-info'.
  * 
  * @param WP_Admin_Bar $wp_admin_bar - the WP_Admin_Bar object
  */
 function oik_admin_bar_menu( &$wp_admin_bar ) {
 	$replace = bw_get_option( "howdy" );
 	if ( $replace ) {
-		$node = $wp_admin_bar->get_node( 'my-account' );
+		$node = $wp_admin_bar->get_node( 'user-info' );
 		$current_user = wp_get_current_user();
 		/* translators: %s current user display name */
-		$howdy = sprintf( __('Howdy, %s'), '<span class="display-name">' . $current_user->display_name . '</span>' );
+		$howdy = sprintf( __('Howdy, %s'), "<span class='user-display-name'>" . $current_user->display_name . '</span>' );
 		//bw_trace2( $node, "node: $howdy" );
-		$replace = $replace . " " . '<span class="display-name">' . $current_user->display_name . '</span>';
+		$replace = $replace . " " . "<span class='user-display-name'>" . $current_user->display_name . '</span>';
 		if ( $node && $node->title ) {
 			$node->title = str_replace( $howdy, $replace, $node->title );
 			$wp_admin_bar->add_node( $node );
