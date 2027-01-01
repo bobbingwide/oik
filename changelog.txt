@@ -38,6 +38,9 @@ Six blocks for the Gutenberg block editor.
 These blocks build on existing functionality. They can be a lot easier to use than the original shortcodes.
 
 == Upgrade Notice ==
+= 4.16.0 = 
+Upgrade for many accessibility (a11y) improvements for both the front end and admin areas plus a security fix.
+
 = 4.16.0-RC1 = 
 Upgrade for many accessibility (a11y) improvements for both the front end and admin areas.
 
@@ -530,6 +533,13 @@ There are many changes in version 1.11 to support lazy invocation of code.
 Some plugins have been created as separate plugins (e.g. uk-tides). Others have been changed so that you can activate them by changing oik settings, so are no longer activatable.
 
 == Changelog ==
+= 4.16.0 = 
+* Fixed: Security: Don't attempt to return shortcode help for some requests. Props: youssef 3id #246
+* Changed: Update tests for WordPress 7.0 TRAC 64500 #247
+* Tested: With WordPress 7.0 and 7.1 and WordPress Multisite
+* Tested: With PHP 8.3 and PHP 8.4
+* Tested: With PHPUnit 10 & 11
+
 = 4.16.0-RC1 = 
 * Accessibility: Remove invalid lang=HTML attr #79
 * Accessibility: Default styling for forms which are now grids not tables #79

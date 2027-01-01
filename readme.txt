@@ -3,8 +3,8 @@ Contributors: bobbingwide, vsgloik
 Donate link: https://www.oik-plugins.com/oik/oik-donate/
 Tags: blocks, shortcodes, shortcode, advanced
 Requires at least: 5.5
-Tested up to: 7.1
-Stable tag: 4.16.0
+Tested up to: 7.2
+Stable tag: 4.17.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Gutenberg compatible: Yes
@@ -100,15 +100,17 @@ The shortcode reference includes the standard WordPress shortcodes and help for 
 10. oik options - Buttons
 
 == Upgrade Notice ==
-= 4.16.0 = 
-Upgrade for many accessibility (a11y) improvements for both the front end and admin areas plus a security fix.
+= 4.17.0 = 
+Upgrade for support for WordPress 7.2 plus two security fixes.
  
 == Changelog ==
-= 4.16.0 = 
-* Fixed: Security: Don't attempt to return shortcode help for some requests. Props: youssef 3id #246
-* Changed: Update tests for WordPress 7.0 TRAC 64500 #247
-* Tested: With WordPress 7.0 and 7.1 and WordPress Multisite
-* Tested: With PHP 8.3 and PHP 8.4
+= 4.17.0 = 
+* Fixed: Security hardening for oik's contact form email address and subject #248
+* Fixed: Security hardening of oik's admin-ajax requests #250
+* Changed: Cater for changes to Howdy #247
+* Changed: Update tests for WordPress 7.2 #247
+* Tested: With WordPress 7.2 and WordPress Multisite
+* Tested: With PHP 8.4
 * Tested: With PHPUnit 10 & 11
 
 == Further reading ==
